@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="docs/images/print-to-ride.gif" alt="A red Tuttibar prints layer by layer, flips over, lands on a road bike's handlebar and stem, then a phone, light and camera mount onto it" width="800">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/ready-to-ride.webp">
+    <img src="docs/images/print-to-ride.gif" alt="A red Tuttibar prints layer by layer, flips over, lands on a road bike's handlebar and stem, then a phone, light and camera mount onto it" width="800">
+  </picture>
 </p>
 
 <h1 align="center">Tuttibar</h1>
