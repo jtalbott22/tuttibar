@@ -1,0 +1,8 @@
+* text=auto
+*.stl binary
+*.f3d binary
+*.3mf binary
+*.glb binary
+*.webp binary
+*.gif binary
+*.mp4 binary

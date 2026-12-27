@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tuttibar: print your own bike mount for speakers, lights and cameras</title>
+<meta name="description" content="An open-source, 3D-printable platform that straps to your handlebars at three points and holds speakers, lights, cameras and phones. Free files, or have one made for you.">
+<meta name="theme-color" content="#b9a96a">
+<link rel="canonical" href="https://tuttibar.com/">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tuttibar.com/">
+<meta property="og:title" content="Tuttibar: print your own bike mount">
+<meta property="og:description" content="Straps to your handlebars at three points. Holds speakers, lights, cameras and phones. The files are free.">
+<meta property="og:image" content="https://tuttibar.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<a class="skip" href="#make">Skip the 3D tour</a>
+
+<header class="top">
+  <a class="logo" href="#top" aria-label="Tuttibar, back to top"></a>
+  <nav aria-label="Main">
+    <a href="#build">Pick a size</a>
+    <a href="#make">Make it</a>
+    <a href="#get-one">Get one made</a>
+    <a class="gh" href="https://github.com/jtalbott22/tuttibar">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="stage" id="stage">
+    <div class="view" aria-hidden="true">
+      <img class="fallback" src="./og.jpg" alt="" hidden>
+      <canvas id="gl"></canvas>
+      <span class="pin"><b>1</b>Left bar</span>
+      <span class="pin"><b>2</b>Right bar</span>
+      <span class="pin"><b>3</b>Stem</span>
+    </div>
+
+    <section class="beat hero" data-beat>
+      <div class="copy">
+        <h1>Print your own Tuttibar</h1>
+        <p class="lead">It straps on top of your handlebars and holds your speaker, lights, camera and phone. The files are free. If you don’t have a printer, I’ll make you one.</p>
+        <p class="go"><a class="btn" href="#build">Pick your size</a> <a class="btn ghost" href="#get-one">Have one made</a></p>
+        <div class="mix"><fieldset class="spools" data-spools><legend>Filament</legend></fieldset><button class="replay" id="replay" type="button">Watch it print</button></div>
+      </div>
+    </section>
+
+    <section class="beat" data-beat>
+      <div class="copy">
+        <h2>Three points. No&nbsp;twist.</h2>
+        <p>Most mounts are a single clamp. Hang something heavy out front and the only thing stopping it from rotating is how hard you tightened the screw.</p>
+        <p>A Tuttibar rests on the left bar, the right bar and the stem, like a tripod. To tip forward it would have to lift off your stem, and it’s strapped to that too.</p>
+      </div>
+    </section>
+
+    <section class="beat" data-beat>
+      <div class="copy">
+        <h2>Room for everything</h2>
+        <p>The TT-Bar adds a second bar out front: 230&nbsp;mm long and 32&nbsp;mm thick, the size bike accessories already clamp to. Light, action cam, phone, bell. Your real handlebars stay clear for your hands.</p>
+      </div>
+    </section>
+
+    <section class="beat" data-beat>
+      <div class="copy">
+        <h2>Or bring the music</h2>
+        <p>The TT-Boom swaps the front bar for a cradle. Two hook-and-loop straps hold a UE&nbsp;Boom, a Skullcandy Terrain, or most speakers shaped like a can.</p>
+        <p>With the speaker that close to your ears you can keep it quiet and still hear traffic. On a quiet trail, maybe leave it off.</p>
+      </div>
+    </section>
+
+    <section class="beat build" id="build" data-beat>
+      <form class="copy panel" id="config">
+        <h2>Pick your size</h2>
+        <fieldset><legend>Your stem</legend>
+          <div class="seg">
+            <label><input type="radio" name="stem" value="long" checked><span>Long <small>road, gravel</small></span></label>
+            <label><input type="radio" name="stem" value="short"><span>Short <small>mountain, e-bike</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset><legend>Up front</legend>
+          <div class="seg">
+            <label><input type="radio" name="front" value="bar" checked><span>Extra bar</span></label>
+            <label><input type="radio" name="front" value="boom"><span>Speaker cradle</span></label>
+          </div>
+        </fieldset>
+        <div class="pair"><fieldset><legend>Your handlebar</legend>
+          <div class="seg">
+            <label><input type="radio" name="tube" value="round" checked><span>Round</span></label>
+            <label><input type="radio" name="tube" value="aero"><span>Flat aero</span></label>
+          </div>
+        </fieldset>
+        <fieldset><legend>Spacer height</legend>
+          <div class="seg" id="heights">
+            <label><input type="radio" name="h" value="0"><span>2 mm</span></label>
+            <label><input type="radio" name="h" value="1" checked><span>10 mm</span></label>
+            <label><input type="radio" name="h" value="2"><span>18 mm</span></label>
+          </div>
+        </fieldset></div>
+        <fieldset class="spools" data-spools><legend>Filament</legend></fieldset>
+        <div class="result" aria-live="polite">
+          <h3 id="r-name">TT-Bar</h3>
+          <dl id="r-spec"></dl>
+          <p class="go"><a class="btn" id="r-stl" href="#">Download STL</a> <a class="btn ghost" id="r-stand" href="#">Spacer STL</a></p>
+          <p class="fine"><a id="r-mail" href="#get-one">Ask me to print this one</a></p>
+        </div>
+        <p class="hint">Drag to turn it around</p>
+      </form>
+    </section>
+  </div>
+
+  <section class="make" id="make">
+    <h2>Make it at home</h2>
+    <p class="wide">One flat print, one small flexible print, six zip ties. No supports, no brim, nothing to snap off and throw away.</p>
+    <ol class="steps">
+      <li>
+        <img src="./media/underside.webp" width="1000" height="744" loading="lazy" alt="Underside of a black printed TT-Bar showing the stem cavity and layer lines">
+        <h3>Print the bar face down</h3>
+        <p>Flat side on the bed, hollow side up. The STL files are already turned that way. PLA is what I’ve always used; go PETG or ASA if your bike lives in a hot car.</p>
+      </li>
+      <li>
+        <img src="./media/spacers.webp" width="900" height="796" loading="lazy" alt="Nine black spacer rings in three heights">
+        <h3>Print three spacers in TPU</h3>
+        <p>They cushion the bar and stop scratches. Use the lowest height that clears your stem bolts. You can mix heights to level it out.</p>
+      </li>
+      <li>
+        <img src="./media/boom-on-stem.webp" width="1400" height="1050" loading="lazy" alt="A TT-Boom zip-tied to the bar and stem of a road bike">
+        <h3>Strap it down tight</h3>
+        <p>One spacer on each arm, one zip tie in each spacer’s groove, pulled around the bar or stem. All three points should touch before you tighten.</p>
+      </li>
+    </ol>
+
+    <div class="settings">
+      <table>
+        <caption>Settings from my own printer files</caption>
+        <thead><tr><th scope="col"><span class="sr">Setting</span></th><th scope="col">Bar or Boom</th><th scope="col">Spacers</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Material</th><td>PLA</td><td>TPU</td></tr>
+          <tr><th scope="row">Nozzle</th><td>0.6 mm</td><td>0.6 mm</td></tr>
+          <tr><th scope="row">Layer height</th><td>0.15 mm</td><td>0.2 mm</td></tr>
+          <tr><th scope="row">Walls</th><td>3</td><td>5</td></tr>
+          <tr><th scope="row">Infill</th><td>20%</td><td>20%</td></tr>
+          <tr><th scope="row">Nozzle / bed</th><td>190 / 52 °C</td><td>210 / 45 °C</td></tr>
+          <tr><th scope="row">Supports</th><td>None</td><td>None</td></tr>
+        </tbody>
+      </table>
+      <div class="shop">
+        <h3>What to buy</h3>
+        <ul>
+          <li><b>Six heavy-duty zip ties, 7.6&nbsp;mm wide.</b> They fit the spacer groove exactly. Thin ones from the junk drawer will not hold.</li>
+          <li><b>Two hook-and-loop straps</b> for the Boom. 8&nbsp;inch fits a UE&nbsp;Boom, 14&nbsp;inch fits a Skullcandy Terrain.</li>
+          <li><b>Filament.</b> 100 to 220&nbsp;grams, so a few dollars’ worth.</li>
+        </ul>
+        <p class="care">This is a homemade part on something you ride. Tug it hard before every ride, and keep it clear of your cables and brakes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="open" id="open">
+    <div>
+      <h2>Take it apart. Make it&nbsp;yours.</h2>
+      <p>Everything is on GitHub: print-ready STLs, the original Fusion files, my slicer plates and the early prototypes. Weird stem? Fat bars? Want a bottle holder? Redraw it and send it back so the next person can use it.</p>
+      <p>I filed a provisional patent on this in 2025 and let it lapse. Now it’s open hardware. Print it, change it, sell it if you like.</p>
+      <p class="go"><a class="btn" href="https://github.com/jtalbott22/tuttibar">Open the GitHub repo</a> <a class="btn ghost" href="https://github.com/jtalbott22/tuttibar/releases/latest">Download everything</a></p>
+    </div>
+    <ul class="files" id="files"></ul>
+  </section>
+
+  <section class="story" id="story">
+    <div class="words">
+      <h2>One bar, since 2017</h2>
+      <p>I’m Joshua Talbott. I wanted a speaker on my bike that didn’t rattle, slip, or look like an afterthought, and I couldn’t buy one. So I started printing them.</p>
+      <p>Years of versions later it holds on through jumps, and people started asking for their own. I ran a little shop for a while. I’d rather you just have it.</p>
+      <p>The name: <i>tutti</i> is Italian for “all”. My last name has two T’s. The bar has two T’s. It worked out.</p>
+      <p><a href="https://www.youtube.com/@TheRealTuttibar">Watch it on YouTube</a></p>
+    </div>
+    <div class="photos">
+      <video muted loop playsinline preload="none" poster="./media/ride-poster.webp" width="540" height="960" aria-label="Riding a wooded path with a Tuttibar holding a speaker, display and phone mount"><source src="./media/ride.mp4" type="video/mp4"></video>
+      <img src="./media/bar-on-road-bike.webp" width="1200" height="1600" loading="lazy" alt="A black TT-Bar strapped to a road bike’s stem and drop bars">
+      <img src="./media/cockpit.webp" width="1000" height="1386" loading="lazy" alt="Rider’s view of an e-bike with a speaker and display on a Tuttibar">
+      <img src="./media/red-boom.webp" width="640" height="480" loading="lazy" alt="A red TT-Boom holding a green speaker and a phone">
+    </div>
+  </section>
+
+  <section class="ask" id="get-one">
+    <h2>No printer? No&nbsp;problem.</h2>
+    <p>There’s no store anymore, just me. Tell me your bike and your color and I’ll tell you what it costs to make and ship one.</p>
+    <p class="go"><a class="btn" id="mail" href="mailto:info@tuttibar.com?subject=Make%20me%20a%20Tuttibar">Email info@tuttibar.com</a> <a class="btn ghost" href="https://www.instagram.com/therealtuttibar">Message on Instagram</a></p>
+  </section>
+</main>
+
+<footer>
+  <span class="logo" role="img" aria-label="Tuttibar"></span>
+  <p>Hardware under CERN-OHL-P v2. Website code under MIT.</p>
+  <nav aria-label="Elsewhere">
+    <a href="https://github.com/jtalbott22/tuttibar">GitHub</a>
+    <a href="https://www.youtube.com/@TheRealTuttibar">YouTube</a>
+    <a href="https://www.instagram.com/therealtuttibar">Instagram</a>
+    <a href="https://www.tiktok.com/@joshua.allen.talbott">TikTok</a>
+  </nav>
+</footer>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
